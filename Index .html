@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English with DV — දයාන් වේරගොඩ | ඩිජිටල් ලීෆ්ලට් (Digital Leaflet)</title>
+
+  <!-- Open Graph / Social Meta Tags for Facebook, TikTok & Messaging Apps -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="English with DV — දයාන් වේරගොඩ | ඉංග්‍රීසි පන්ති ඩිජිටල් ලීෆ්ලට්" />
+  <meta property="og:description" content="2027 අධ්‍යයන වර්ෂයට ලියාපදිංචිය දැන් ඇරඹිලා! වසර 25කට අධික පළපුරුද්ද — වේරගොඩ, වේයන්ගොඩ, මිනුවන්ගොඩ, රංපොකුණගම සහ රුග්ගහවිල." />
+  <meta property="og:image" content="78933.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="English with DV — දයාන් වේරගොඩ" />
+  <meta name="twitter:description" content="2027 ඉංග්‍රීසි පන්ති කාලසටහන, විස්තර වීඩියෝව සහ WhatsApp ලියාපදිංචිය." />
+  <meta name="twitter:image" content="78933.jpg" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter + Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Sinhala"', '"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', '"Noto Sans Sinhala"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#061124',
+              900: '#0b1d3a',
+              800: '#132d5e',
+              700: '#1b3f82',
+            },
+            gold: {
+              300: '#ffe47a',
+              400: '#ffd43b',
+              500: '#f5b800',
+              600: '#d49b00',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and subtle custom styling for mobile leaflet feel */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(245, 184, 0, 0.14), transparent 42%),
+        radial-gradient(circle at bottom right, rgba(27, 63, 130, 0.25), transparent 48%),
+        #071326;
+      font-family: 'Noto Sans Sinhala', 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fff1a8 0%, #ffd43b 48%, #e5a400 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #ffe066 0%, #f5b800 55%, #d69600 100%);
+      box-shadow: 0 8px 24px -6px rgba(245, 184, 0, 0.45);
+    }
+
+    .gold-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .gold-btn:active {
+      transform: translateY(0);
+    }
+
+    .leaflet-shell {
+      box-shadow:
+        0 25px 70px -15px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(255, 212, 59, 0.2);
+    }
+
+    /* Hide scrollbar on horizontal pill strips while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900 antialiased selection:bg-gold-400 selection:text-navy-950">
+
+  <!-- Main Mobile-First Leaflet Container -->
+  <div class="mx-auto w-full max-w-md sm:max-w-lg py-2 px-2 sm:py-6 sm:px-4">
+    <main class="leaflet-shell rounded-[2rem] bg-slate-50 overflow-hidden border border-gold-400/30">
+
+      <!-- TOP SHARE BAR (Facebook, TikTok, WhatsApp & Copy Link) -->
+      <header class="bg-navy-950 text-white px-4 py-3 border-b border-gold-400/20 sticky top-0 z-40 backdrop-blur-md bg-navy-950/95">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img
+              src="61465.png"
+              alt="English with DV Logo"
+              onerror="this.src='https://placehold.co/80x80/0b1d3a/ffd43b?text=DV'"
+              class="h-9 w-9 rounded-full object-contain bg-white p-0.5 ring-2 ring-gold-400 shrink-0"
+            />
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-display font-extrabold text-sm tracking-tight text-white truncate">English with DV</span>
+                <span class="inline-flex items-center rounded-full bg-gold-400/20 px-1.5 py-0.5 text-[10px] font-semibold text-gold-300 border border-gold-400/30 shrink-0">
+                  2027 ලියාපදිංචිය
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-300 truncate">දයාන් වේරගොඩ • ඩිජිටල් ලීෆ්ලට්</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="openShareModalBtn"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-navy-950 font-bold text-xs px-3 py-2 transition shrink-0 cursor-pointer shadow"
+            aria-label="Facebook සහ TikTok හි බෙදා ගන්න"
+          >
+            <!-- Share Icon -->
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>Share</span>
+          </button>
+        </div>
+
+        <!-- Quick Social Share Strip inside Header -->
+        <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between gap-1.5 text-[11px]">
+          <span class="text-slate-400 shrink-0">බෙදාගන්න:</span>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button
+              type="button"
+              id="quickShareFacebookBtn"
+              class="inline-flex items-center gap-1 rounded-lg bg-[#1877F2]/20 hover:bg-[#1877F2]/35 text-blue-200 border border-[#1877F2]/40 px-2.5 py-1 font-medium transition shrink-0 cursor-pointer"
+            >
+              <span>Facebook</span>
+            </button>
+            <button
+              type="button"
+              id="quickShareTikTokBtn"
+              class="inline-flex items-center gap-1 rounded-lg bg-pink-500/20 hover:bg-pink-500/35 text-pink-200 border border-pink-400/40 px-2.5 py-1 font-medium transition shrink-0 cursor-pointer"
+            >
+              <span>TikTok Caption</span>
+            </button>
+            <button
+              type="button"
+              id="quickShareWhatsAppBtn"
+              class="inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 px-2.5 py-1 font-medium transition shrink-0 cursor-pointer"
+            >
+              <span>WhatsApp</span>
+            </button>
+            <button
+              type="button"
+              id="quickCopyLinkBtn"
+              class="inline-flex items-center gap-1 rounded-lg bg-white/10 hover:bg-white/20 text-gold-300 border border-gold-400/30 px-2.5 py-1 font-medium transition shrink-0 cursor-pointer"
+            >
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- HERO SECTION: BRANDING & TEACHER PROFILE -->
+      <section class="relative bg-gradient-to-b from-navy-900 via-navy-800 to-navy-950 text-white px-4 pt-5 pb-6">
+        <!-- Decorative Gold Accent Corners -->
+        <div class="absolute top-3 left-3 w-7 h-7 border-t-2 border-l-2 border-gold-400/70 rounded-tl-lg pointer-events-none"></div>
+        <div class="absolute top-3 right-3 w-7 h-7 border-t-2 border-r-2 border-gold-400/70 rounded-tr-lg pointer-events-none"></div>
+
+        <!-- Top Badge & Logo Row -->
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-gold-400/15 border border-gold-400/40 px-3 py-1 text-xs font-bold text-gold-300">
+              <span class="h-2 w-2 rounded-full bg-gold-400 animate-pulse"></span>
+              2027 ඉංග්‍රීසි පන්ති — ලියාපදිංචිය ඇරඹුණා
+            </span>
+            <h1 class="mt-2.5 font-display text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+              <span class="gold-gradient-text">ENGLISH</span>
+              <span class="block text-lg sm:text-xl font-extrabold text-white mt-0.5">
+                දයාන් වේරගොඩ <span class="text-gold-300 font-semibold text-sm">(Dayan Veragoda)</span>
+              </span>
+            </h1>
+            <p class="mt-1.5 text-xs text-slate-200 leading-relaxed">
+              පන්ති ආරම්භය: <strong class="text-gold-300">2026 දෙසැම්බර් මාසයේ පළමු සතියේදී</strong> • 6 සිට 11 ශ්‍රේණිය දක්වා (සහ 1–13 ශ්‍රේණි දක්වා මඟපෙන්වීම)
+            </p>
+          </div>
+
+          <img
+            src="61465.png"
+            alt="English with DV Official Logo"
+            onerror="this.src='https://placehold.co/120x120/0b1d3a/ffd43b?text=English+DV'"
+            class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-contain bg-white p-1.5 shadow-xl ring-2 ring-gold-400 shrink-0"
+          />
+        </div>
+
+        <!-- Teacher Portrait & Photo Switcher -->
+        <div class="mt-4 rounded-2xl bg-navy-950/75 border border-gold-400/25 p-3">
+          <div class="grid grid-cols-12 gap-3 items-center">
+            <div class="col-span-5 relative">
+              <img
+                id="heroTeacherImg"
+                src="78923.jpg"
+                alt="දයාන් වේරගොඩ - Dayan Veragoda"
+                onerror="this.src='https://placehold.co/320x400/132d5e/ffd43b?text=Dayan+Veragoda'"
+                class="w-full aspect-[3/4] object-cover object-top rounded-xl border border-gold-400/40 shadow-md"
+              />
+              <span class="absolute bottom-1.5 left-1.5 right-1.5 rounded-lg bg-navy-950/85 backdrop-blur-sm px-2 py-1 text-[10px] font-bold text-center text-gold-300 border border-gold-400/30">
+                25+ වසර පළපුරුද්ද
+              </span>
+            </div>
+
+            <div class="col-span-7 space-y-2">
+              <div class="inline-block rounded-lg bg-gold-400 text-navy-950 font-extrabold text-[11px] px-2.5 py-0.5">
+                English with DV
+              </div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white leading-snug">
+                විශ්වාසයෙන් යුතුව ඉංග්‍රීසි ඉගෙන ගන්න!
+              </h2>
+              <p class="text-[11px] sm:text-xs text-slate-200 leading-relaxed">
+                ප්‍රතිඵලදායක ඉගැන්වීම් රටාවක් සමඟින් ව්‍යාකරණ (Grammar), කථන ඉංග්‍රීසි (Spoken English) සහ විභාග ප්‍රශ්න පත්‍ර සාකච්ඡා.
+              </p>
+
+              <!-- Thumbnail Switcher for Teacher Photos & Posters -->
+              <div class="pt-1">
+                <p class="text-[10px] text-gold-300/90 font-semibold mb-1">ඡායාරූප සහ පෝස්ටර් බලන්න:</p>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-photo="78923.jpg"
+                    data-caption="දයාන් වේරගොඩ — English with DV"
+                    class="photo-thumb w-9 h-9 rounded-lg overflow-hidden border-2 border-gold-400 cursor-pointer transition"
+                    title="Portrait 1"
+                  >
+                    <img src="78923.jpg" alt="Portrait 1" onerror="this.src='https://placehold.co/80x80/132d5e/ffd43b?text=1'" class="w-full h-full object-cover object-top" />
+                  </button>
+                  <button
+                    type="button"
+                    data-photo="78927.jpg"
+                    data-caption="දයාන් වේරගොඩ — අධ්‍යාපනික ඡායාරූපය"
+                    class="photo-thumb w-9 h-9 rounded-lg overflow-hidden border-2 border-white/30 hover:border-gold-300 cursor-pointer transition"
+                    title="Portrait 2"
+                  >
+                    <img src="78927.jpg" alt="Portrait 2" onerror="this.src='https://placehold.co/80x80/132d5e/ffd43b?text=2'" class="w-full h-full object-cover object-top" />
+                  </button>
+                  <button
+                    type="button"
+                    data-photo="78933.jpg"
+                    data-caption="English with DV — නිල පෝස්ටරය"
+                    class="photo-thumb w-9 h-9 rounded-lg overflow-hidden border-2 border-white/30 hover:border-gold-300 cursor-pointer transition"
+                    title="Poster 1"
+                  >
+                    <img src="78933.jpg" alt="Poster 1" onerror="this.src='https://placehold.co/80x80/132d5e/ffd43b?text=P1'" class="w-full h-full object-cover" />
+                  </button>
+                  <button
+                    type="button"
+                    data-photo="75989.jpg"
+                    data-caption="English with DV — 1–13 ශ්‍රේණි පන්ති පෝස්ටරය"
+                    class="photo-thumb w-9 h-9 rounded-lg overflow-hidden border-2 border-white/30 hover:border-gold-300 cursor-pointer transition"
+                    title="Poster 2"
+                  >
+                    <img src="75989.jpg" alt="Poster 2" onerror="this.src='https://placehold.co/80x80/132d5e/ffd43b?text=P2'" class="w-full h-full object-cover" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p id="heroPhotoCaption" class="mt-2 text-[11px] text-center text-gold-200/90 font-medium">
+            දයාන් වේරගොඩ — English with DV
+          </p>
+        </div>
+
+        <!-- Primary Action CTA Buttons -->
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <a
+            href="#register-section"
+            class="gold-btn rounded-xl py-2.5 px-3 text-center font-extrabold text-xs sm:text-sm text-navy-950 flex items-center justify-center gap-1.5 transition"
+          >
+            <span>දැන්ම ලියාපදිංචි වන්න</span>
+          </a>
+          <a
+            href="#timetable-section"
+            class="rounded-xl py-2.5 px-3 text-center font-bold text-xs sm:text-sm text-white bg-white/10 hover:bg-white/15 border border-gold-400/40 flex items-center justify-center gap-1.5 transition"
+          >
+            <span>පන්ති කාලසටහන</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- QUICK NAVIGATION PILLS (Mobile Leaflet Style) -->
+      <nav aria-label="Section Navigation" class="bg-navy-950 px-3 py-2.5 border-b border-gold-400/20 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <a href="#highlights-section" class="shrink-0 rounded-full bg-white/10 hover:bg-gold-400 hover:text-navy-950 text-white text-xs font-semibold px-3 py-1.5 transition">
+          විශේෂාංග
+        </a>
+        <a href="#video-section" class="shrink-0 rounded-full bg-white/10 hover:bg-gold-400 hover:text-navy-950 text-white text-xs font-semibold px-3 py-1.5 transition">
+          විස්තර වීඩියෝව
+        </a>
+        <a href="#timetable-section" class="shrink-0 rounded-full bg-gold-400 text-navy-950 text-xs font-bold px-3 py-1.5 transition">
+          කාලසටහන (6 ආයතන)
+        </a>
+        <a href="#register-section" class="shrink-0 rounded-full bg-white/10 hover:bg-gold-400 hover:text-navy-950 text-white text-xs font-semibold px-3 py-1.5 transition">
+          ලියාපදිංචිය & දුරකථන
+        </a>
+        <a href="#posters-section" class="shrink-0 rounded-full bg-white/10 hover:bg-gold-400 hover:text-navy-950 text-white text-xs font-semibold px-3 py-1.5 transition">
+          පෝස්ටර් ගැලරිය
+        </a>
+      </nav>
+
+      <!-- SECTION 1: KEY COURSE HIGHLIGHTS -->
+      <section id="highlights-section" class="px-4 py-5 bg-white border-b border-slate-200/80">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-navy-700">Course Highlights</span>
+            <h2 class="text-lg font-extrabold text-navy-900">පන්තියේ විශේෂත්වයන්</h2>
+          </div>
+          <span class="rounded-lg bg-navy-900 text-gold-300 text-[11px] font-bold px-2.5 py-1">
+            2027 Batch
+          </span>
+        </div>
+
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <div class="flex items-start gap-3 rounded-xl bg-slate-50 border border-slate-200/90 p-3">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-900 text-gold-400 font-extrabold text-xs">1</span>
+            <div>
+              <p class="font-bold text-navy-900">වසර 25කට අධික පළපුරුද්දක් සහ ප්‍රතිඵලදායක ඉගැන්වීම් රටාවක්</p>
+              <p class="text-slate-600 text-xs mt-0.5">සෑම සිසුවෙකුටම ඉංග්‍රීසි දැනුම මෙන්ම ආත්ම විශ්වාසයද ගොඩනඟන සරල හා ප්‍රායෝගික ක්‍රමවේදය.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 rounded-xl bg-slate-50 border border-slate-200/90 p-3">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-900 text-gold-400 font-extrabold text-xs">2</span>
+            <div>
+              <p class="font-bold text-navy-900">ව්‍යාකරණ (Grammar) සහ කථන ඉංග්‍රීසි (Spoken English) සඳහා විශේෂ අවධානයක්</p>
+              <p class="text-slate-600 text-xs mt-0.5">නිවැරදිව ලිවීමට මෙන්ම බියකින් තොරව ඉංග්‍රීසියෙන් කතා කිරීමට විශේෂ පුහුණුව.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 rounded-xl bg-slate-50 border border-slate-200/90 p-3">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-900 text-gold-400 font-extrabold text-xs">3</span>
+            <div>
+              <p class="font-bold text-navy-900">පාසල් පෙළපොත් ආවරණය කිරීමත්, විභාග ඉලක්ක කරගත් ප්‍රශ්න පත්‍ර සාකච්ඡා කිරීමත්</p>
+              <p class="text-slate-600 text-xs mt-0.5">විෂය නිර්දේශය සම්පූර්ණයෙන් ආවරණය කරමින් පසුගිය හා ආදර්ශ ප්‍රශ්න පත්‍ර සාකච්ඡා කිරීම.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 rounded-xl bg-slate-50 border border-slate-200/90 p-3">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-900 text-gold-400 font-extrabold text-xs">4</span>
+            <div>
+              <p class="font-bold text-navy-900">නිතිපතා වාර පරීක්ෂණ සහ මාසික ඇගයීම් මගින් ප්‍රගතිය සමාලෝචනය කිරීම</p>
+              <p class="text-slate-600 text-xs mt-0.5">සිසුන්ගේ දියුණුව නිරන්තරයෙන් මැන බලමින් අවශ්‍ය අමතර සහාය ලබා දීම.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: CLASS INTRODUCTION VIDEO SHOWCASE (video_2.mp4) -->
+      <section id="video-section" class="px-4 py-5 bg-navy-900 text-white border-b border-gold-400/20">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-300">Class Introduction Video</span>
+            <h2 class="text-lg font-extrabold text-white">පන්ති පිළිබඳ විස්තර කරන වීඩියෝව</h2>
+          </div>
+          <span class="rounded-full bg-gold-400/20 border border-gold-400/40 text-gold-300 text-[10px] font-bold px-2.5 py-1">
+            video_2.mp4
+          </span>
+        </div>
+
+        <!-- Video Player + Graceful Fallback -->
+        <div class="rounded-2xl overflow-hidden bg-navy-950 border border-gold-400/35 shadow-xl">
+          <div class="relative aspect-video bg-black">
+            <video
+              id="introVideoPlayer"
+              controls
+              playsinline
+              preload="metadata"
+              poster="78933.jpg"
+              class="w-full h-full object-contain bg-black"
+            >
+              <source src="video_2.mp4" type="video/mp4" />
+              ඔබගේ බ්‍රව්සරය HTML5 වීඩියෝ සඳහා සහය නොදක්වයි.
+            </video>
+
+            <!-- Fallback Overlay shown if video_2.mp4 cannot be loaded in the preview environment -->
+            <div
+              id="videoFallbackCard"
+              class="hidden absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/90 to-navy-900/80 p-4 flex flex-col justify-between"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-gold-400 text-navy-950 font-extrabold text-[11px] px-2.5 py-1">
+                  2027 ඉංග්‍රීසි පන්ති හැඳින්වීම
+                </span>
+                <span class="text-[11px] text-slate-300 bg-white/10 px-2 py-0.5 rounded-md">
+                  video_2.mp4 Preview
+                </span>
+              </div>
+
+              <div class="my-auto py-2">
+                <p class="text-sm font-extrabold text-gold-300">
+                  2027 ඉංග්‍රීසි පන්ති (6–11 ශ්‍රේණි) — ලියාපදිංචිය ඇරඹිලා!
+                </p>
+                <p class="text-xs text-slate-200 mt-1 leading-relaxed">
+                  මෙම වීඩියෝවෙන් 2026 දෙසැම්බර් පළමු සතියේ ආරම්භ වන පන්ති, වසර 25+ පළපුරුද්ද, Grammar & Spoken English, ප්‍රශ්න පත්‍ර සාකච්ඡා සහ පන්ති පැවැත්වෙන ස්ථාන (වේරගොඩ, වේයන්ගොඩ, මිනුවන්ගොඩ, රංපොකුණගම) පිළිබඳව විස්තර කෙරේ.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <a
+                  href="video_2.mp4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="gold-btn rounded-xl px-3 py-2 text-xs font-extrabold text-navy-950 inline-flex items-center gap-1.5"
+                >
+                  <span>වීඩියෝව විවෘත කරන්න</span>
+                </a>
+                <button
+                  type="button"
+                  id="toggleTranscriptBtn"
+                  class="rounded-xl bg-white/10 hover:bg-white/20 border border-gold-400/40 text-white text-xs font-semibold px-3 py-2 cursor-pointer transition"
+                >
+                  වීඩියෝ සාරාංශය බලන්න
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Summary / Transcript Box -->
+          <div id="videoSummaryBox" class="p-3.5 bg-navy-950/90 border-t border-white/10 text-xs text-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-gold-300">වීඩියෝවේ ප්‍රධාන කරුණු සාරාංශය:</span>
+              <button
+                type="button"
+                id="retryVideoBtn"
+                class="text-[11px] underline text-gold-300 hover:text-gold-200 cursor-pointer"
+              >
+                Reload Video
+              </button>
+            </div>
+            <ul class="space-y-1 text-[11px] sm:text-xs text-slate-300 list-disc pl-4">
+              <li><strong>ලියාපදිංචිය:</strong> 2027 අධ්‍යයන වර්ෂයට 6 සිට 11 ශ්‍රේණිය දක්වා ඉංග්‍රීසි පන්ති සඳහා ලියාපදිංචිය දැන් ඇරඹිලා.</li>
+              <li><strong>ආරම්භය:</strong> 2026 දෙසැම්බර් මාසයේ පළමු සතියේදී.</li>
+              <li><strong>ඉගැන්වීම:</strong> වසර 25+ පළපුරුද්දක් සහිත දයාන් වේරගොඩ ගුරුතුමා — Grammar, Spoken English, පෙළපොත් ආවරණය, ප්‍රශ්න පත්‍ර සාකච්ඡා සහ වාර/මාසික ඇගයීම්.</li>
+              <li><strong>ස්ථාන & WhatsApp:</strong> වේරගොඩ, වේයන්ගොඩ, මිනුවන්ගොඩ, රංපොකුණගම • WhatsApp: 0777473900 / 0717462296.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: INTERACTIVE CLASS TIMETABLE (78929.jpg & 78931.jpg) -->
+      <section id="timetable-section" class="px-4 py-5 bg-slate-50 border-b border-slate-200">
+        <div class="mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-navy-700">Class Timetable</span>
+          <h2 class="text-lg font-extrabold text-navy-900">පන්ති කාලසටහන</h2>
+          <p class="text-xs text-slate-600 mt-0.5">
+            අධ්‍යාපන ආයතනය හෝ ශ්‍රේණිය තෝරා ඔබගේ පන්ති වේලාව පහසුවෙන් සොයා ගන්න.
+          </p>
+        </div>
+
+        <!-- Filter Controls: Location Tabs + Grade Filter -->
+        <div class="space-y-2.5 mb-4">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="locationFilterBar">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="gradeFilterSelect" class="text-xs font-bold text-navy-900 shrink-0">
+              ශ්‍රේණිය අනුව:
+            </label>
+            <select
+              id="gradeFilterSelect"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-navy-900 focus:border-navy-800 focus:outline-none focus:ring-2 focus:ring-gold-400/60"
+            >
+              <option value="ALL">සියලුම ශ්‍රේණි (All Grades)</option>
+              <option value="1 ශ්‍රේණිය">1 ශ්‍රේණිය</option>
+              <option value="2 ශ්‍රේණිය">2 ශ්‍රේණිය</option>
+              <option value="3 ශ්‍රේණිය">3 ශ්‍රේණිය</option>
+              <option value="4 ශ්‍රේණිය">4 ශ්‍රේණිය</option>
+              <option value="5 ශ්‍රේණිය">5 ශ්‍රේණිය</option>
+              <option value="6 ශ්‍රේණිය">6 ශ්‍රේණිය</option>
+              <option value="7 ශ්‍රේණිය">7 ශ්‍රේණිය</option>
+              <option value="8 ශ්‍රේණිය">8 ශ්‍රේණිය</option>
+              <option value="9 ශ්‍රේණිය">9 ශ්‍රේණිය</option>
+              <option value="10 ශ්‍රේණිය">10 ශ්‍රේණිය</option>
+              <option value="11 ශ්‍රේණිය">11 ශ්‍රේණිය</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Timetable Cards Container -->
+        <div id="timetableContainer" class="space-y-3.5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUICK WHATSAPP REGISTRATION, PHONE NUMBERS & SOCIALS -->
+      <section id="register-section" class="px-4 py-5 bg-white border-b border-slate-200">
+        <div class="mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-navy-700">Registration & Contact</span>
+          <h2 class="text-lg font-extrabold text-navy-900">ලියාපදිංචිය සහ දුරකථන අංක</h2>
+          <p class="text-xs text-slate-600 mt-0.5">
+            විස්තර පුරවා WhatsApp හරහා ක්ෂණිකව ලියාපදිංචි වන්න හෝ පණිවිඩය Copy කරන්න.
+          </p>
+        </div>
+
+        <!-- Interactive Quick Registration Form -->
+        <form id="quickRegForm" class="rounded-2xl bg-navy-950 text-white p-4 border border-gold-400/30 space-y-3 shadow-md">
+          <div>
+            <label for="studentName" class="block text-xs font-bold text-gold-300 mb-1">
+              ශිෂ්‍යයාගේ / ශිෂ්‍යාවගේ නම (Student Name) *
+            </label>
+            <input
+              id="studentName"
+              type="text"
+              required
+              placeholder="උදා: කවිඳු පෙරේරා"
+              class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:border-gold-400 focus:outline-none"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="studentGrade" class="block text-xs font-bold text-gold-300 mb-1">
+                ශ්‍රේණිය (Grade)
+              </label>
+              <select
+                id="studentGrade"
+                class="w-full rounded-xl bg-navy-900 border border-white/20 px-3 py-2 text-xs sm:text-sm text-white focus:border-gold-400 focus:outline-none"
+              >
+                <option value="1 ශ්‍රේණිය">1 ශ්‍රේණිය</option>
+                <option value="2 ශ්‍රේණිය">2 ශ්‍රේණිය</option>
+                <option value="3 ශ්‍රේණිය">3 ශ්‍රේණිය</option>
+                <option value="4 ශ්‍රේණිය">4 ශ්‍රේණිය</option>
+                <option value="5 ශ්‍රේණිය">5 ශ්‍රේණිය</option>
+                <option value="6 ශ්‍රේණිය" selected>6 ශ්‍රේණිය</option>
+                <option value="7 ශ්‍රේණිය">7 ශ්‍රේණිය</option>
+                <option value="8 ශ්‍රේණිය">8 ශ්‍රේණිය</option>
+                <option value="9 ශ්‍රේණිය">9 ශ්‍රේණිය</option>
+                <option value="10 ශ්‍රේණිය">10 ශ්‍රේණිය</option>
+                <option value="11 ශ්‍රේණිය">11 ශ්‍රේණිය</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="studentInstitute" class="block text-xs font-bold text-gold-300 mb-1">
+                ආයතනය / ප්‍රදේශය
+              </label>
+              <select
+                id="studentInstitute"
+                class="w-full rounded-xl bg-navy-900 border border-white/20 px-3 py-2 text-xs sm:text-sm text-white focus:border-gold-400 focus:outline-none"
+              >
+                <option value="ගුරුගෙදර - වේරගොඩ (ද්විතීයික)">ගුරුගෙදර - වේරගොඩ (ද්විතීයික)</option>
+                <option value="ගුරුගෙදර - වේරගොඩ (ප්‍රාථමික)">ගුරුගෙදර - වේරගොඩ (ප්‍රාථමික)</option>
+                <option value="The Cloud - වේයන්ගොඩ">The Cloud - වේයන්ගොඩ</option>
+                <option value="සෙනෙත්සා - මිනුවන්ගොඩ">සෙනෙත්සා - මිනුවන්ගොඩ</option>
+                <option value="ගුරුගෙදර - රංපොකුණගම">ගුරුගෙදර - රංපොකුණගම</option>
+                <option value="සයන්ස් සෙන්ටර් - රුග්ගහවිල">සයන්ස් සෙන්ටර් - රුග්ගහවිල</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="studentPhone" class="block text-xs font-bold text-gold-300 mb-1">
+              දුරකථන අංකය (Contact Number)
+            </label>
+            <input
+              id="studentPhone"
+              type="tel"
+              placeholder="උදා: 07X XXX XXXX"
+              class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:border-gold-400 focus:outline-none"
+            />
+          </div>
+
+          <!-- Generated Message Preview -->
+          <div class="rounded-xl bg-white/5 border border-white/10 p-2.5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-semibold text-gold-300">සකස් වන WhatsApp පණිවිඩය:</span>
+              <button
+                type="button"
+                id="copyRegMessageBtn"
+                class="text-[11px] font-bold text-gold-300 hover:text-gold-200 underline cursor-pointer"
+              >
+                Copy Message
+              </button>
+            </div>
+            <p id="regMessagePreview" class="text-[11px] text-slate-200 whitespace-pre-line leading-relaxed"></p>
+          </div>
+
+          <button
+            type="submit"
+            class="gold-btn w-full rounded-xl py-3 px-4 text-navy-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition"
+          >
+            <span>WhatsApp හරහා ලියාපදිංචි පණිවිඩය යවන්න</span>
+          </button>
+        </form>
+
+        <!-- Phone Numbers Directory (From Poster 75989.jpg & video_2.mp4) -->
+        <div class="mt-4">
+          <h3 class="text-sm font-extrabold text-navy-900 mb-2">විමසීම් සහ WhatsApp දුරකථන අංක</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <!-- Primary WhatsApp -->
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase text-emerald-800 bg-emerald-200/80 px-2 py-0.5 rounded-full">
+                  WhatsApp
+                </span>
+                <p class="font-display font-extrabold text-base text-navy-950 mt-1">0777473900</p>
+                <p class="text-[10px] text-slate-600">WhatsApp Registration & Info</p>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <a
+                  href="https://wa.me/94777473900"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-2.5 py-1 text-center"
+                >
+                  WhatsApp
+                </a>
+                <button
+                  type="button"
+                  data-copy="0777473900"
+                  class="copy-btn rounded-lg bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-[11px] font-bold px-2.5 py-1 cursor-pointer"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <!-- Phone 0717462296 -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-bold text-navy-800 bg-gold-400/35 px-2 py-0.5 rounded-full">
+                  දුරකථන / Hotline
+                </span>
+                <p class="font-display font-extrabold text-base text-navy-950 mt-1">0717462296</p>
+                <p class="text-[10px] text-slate-600">Call / Inquiry Line</p>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <a
+                  href="tel:0717462296"
+                  class="rounded-lg bg-navy-900 hover:bg-navy-800 text-gold-300 text-[11px] font-bold px-2.5 py-1 text-center"
+                >
+                  Call
+                </a>
+                <button
+                  type="button"
+                  data-copy="0717462296"
+                  class="copy-btn rounded-lg bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-[11px] font-bold px-2.5 py-1 cursor-pointer"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <!-- Phone 0332243609 -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-bold text-navy-800 bg-slate-200 px-2 py-0.5 rounded-full">
+                  ස්ථාවර / Office
+                </span>
+                <p class="font-display font-extrabold text-base text-navy-950 mt-1">0332243609</p>
+                <p class="text-[10px] text-slate-600">Institute / Office Line</p>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <a
+                  href="tel:0332243609"
+                  class="rounded-lg bg-navy-900 hover:bg-navy-800 text-gold-300 text-[11px] font-bold px-2.5 py-1 text-center"
+                >
+                  Call
+                </a>
+                <button
+                  type="button"
+                  data-copy="0332243609"
+                  class="copy-btn rounded-lg bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-[11px] font-bold px-2.5 py-1 cursor-pointer"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <!-- Phone 0772144186 -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-bold text-navy-800 bg-slate-200 px-2 py-0.5 rounded-full">
+                  අමතර අංකය
+                </span>
+                <p class="font-display font-extrabold text-base text-navy-950 mt-1">0772144186</p>
+                <p class="text-[10px] text-slate-600">Additional Contact</p>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <a
+                  href="tel:0772144186"
+                  class="rounded-lg bg-navy-900 hover:bg-navy-800 text-gold-300 text-[11px] font-bold px-2.5 py-1 text-center"
+                >
+                  Call
+                </a>
+                <button
+                  type="button"
+                  data-copy="0772144186"
+                  class="copy-btn rounded-lg bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-[11px] font-bold px-2.5 py-1 cursor-pointer"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media Handles from Poster 75989.jpg & video_2.mp4 -->
+        <div class="mt-4 rounded-2xl bg-slate-100 border border-slate-200 p-3.5">
+          <h3 class="text-xs font-extrabold text-navy-900 mb-2">සමාජ මාධ්‍ය ගිණුම් (Social Media)</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-xl bg-white p-2.5 border border-slate-200/80">
+              <p class="text-[10px] font-bold text-[#1877F2]">Facebook</p>
+              <p class="font-display font-bold text-navy-950 truncate">English with DV</p>
+            </div>
+            <div class="rounded-xl bg-white p-2.5 border border-slate-200/80">
+              <p class="text-[10px] font-bold text-pink-600">Instagram</p>
+              <p class="font-display font-bold text-navy-950 truncate">dayan.veragoda</p>
+            </div>
+            <div class="rounded-xl bg-white p-2.5 border border-slate-200/80">
+              <p class="text-[10px] font-bold text-slate-900">TikTok</p>
+              <p class="font-display font-bold text-navy-950 truncate">English with DV</p>
+            </div>
+            <div class="rounded-xl bg-white p-2.5 border border-slate-200/80">
+              <p class="text-[10px] font-bold text-red-600">YouTube</p>
+              <p class="font-display font-bold text-navy-950 truncate">Dayan Veragoda</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: OFFICIAL POSTERS & PHOTOS GALLERY -->
+      <section id="posters-section" class="px-4 py-5 bg-slate-50">
+        <div class="mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-navy-700">Official Materials</span>
+          <h2 class="text-lg font-extrabold text-navy-900">නිල පෝස්ටර් සහ ඡායාරූප</h2>
+          <p class="text-xs text-slate-600 mt-0.5">
+            විශාල කර බැලීමට ඕනෑම ඡායාරූපයක් හෝ පෝස්ටරයක් මත Click/Tap කරන්න.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            data-lightbox="78933.jpg"
+            data-title="English with DV — දයාන් වේරගොඩ"
+            class="lightbox-trigger group relative rounded-xl overflow-hidden border border-slate-300 bg-navy-900 aspect-[3/4] cursor-pointer"
+          >
+            <img
+              src="78933.jpg"
+              alt="English with DV Poster 1"
+              onerror="this.src='https://placehold.co/400x533/0b1d3a/ffd43b?text=Poster+1'"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            />
+            <span class="absolute bottom-1.5 left-1.5 right-1.5 rounded-lg bg-navy-950/85 text-gold-300 text-[10px] font-bold py-1 px-2 truncate">
+              නිල පෝස්ටරය (DV)
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-lightbox="75989.jpg"
+            data-title="1 - 13 ශ්‍රේණි English පන්ති පෝස්ටරය"
+            class="lightbox-trigger group relative rounded-xl overflow-hidden border border-slate-300 bg-navy-900 aspect-[3/4] cursor-pointer"
+          >
+            <img
+              src="75989.jpg"
+              alt="English with DV Poster 2"
+              onerror="this.src='https://placehold.co/400x533/0b1d3a/ffd43b?text=Poster+2'"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            />
+            <span class="absolute bottom-1.5 left-1.5 right-1.5 rounded-lg bg-navy-950/85 text-gold-300 text-[10px] font-bold py-1 px-2 truncate">
+              ආයතන සහ අංක පෝස්ටරය
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-lightbox="78923.jpg"
+            data-title="දයාන් වේරගොඩ (Dayan Veragoda)"
+            class="lightbox-trigger group relative rounded-xl overflow-hidden border border-slate-300 bg-navy-900 aspect-[3/4] cursor-pointer"
+          >
+            <img
+              src="78923.jpg"
+              alt="Dayan Veragoda Portrait 1"
+              onerror="this.src='https://placehold.co/400x533/0b1d3a/ffd43b?text=Portrait+1'"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+            />
+            <span class="absolute bottom-1.5 left-1.5 right-1.5 rounded-lg bg-navy-950/85 text-gold-300 text-[10px] font-bold py-1 px-2 truncate">
+              ගුරුතුමා — ඡායාරූපය 01
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-lightbox="78927.jpg"
+            data-title="දයාන් වේරගොඩ — අධ්‍යාපනික ඡායාරූපය"
+            class="lightbox-trigger group relative rounded-xl overflow-hidden border border-slate-300 bg-navy-900 aspect-[3/4] cursor-pointer"
+          >
+            <img
+              src="78927.jpg"
+              alt="Dayan Veragoda Portrait 2"
+              onerror="this.src='https://placehold.co/400x533/0b1d3a/ffd43b?text=Portrait+2'"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+            />
+            <span class="absolute bottom-1.5 left-1.5 right-1.5 rounded-lg bg-navy-950/85 text-gold-300 text-[10px] font-bold py-1 px-2 truncate">
+              ගුරුතුමා — ඡායාරූපය 02
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="bg-navy-950 text-slate-300 px-4 py-5 text-center border-t border-gold-400/20">
+        <p class="font-display font-extrabold text-white text-sm">
+          English with DV — <span class="text-gold-400">දයාන් වේරගොඩ</span>
+        </p>
+        <p class="text-[11px] text-slate-400 mt-1">
+          වේරගොඩ • වේයන්ගොඩ • මිනුවන්ගොඩ • රංපොකුණගම • රුග්ගහවිල
+        </p>
+        <p class="text-[10px] text-slate-500 mt-2">
+          Facebook & TikTok Shareable Digital Leaflet • 2027 Batch Registration Open
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- SHARE MODAL FOR FACEBOOK, TIKTOK, WHATSAPP & COPY -->
+  <div
+    id="shareModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shareModalTitle"
+  >
+    <div class="w-full max-w-md rounded-2xl bg-navy-900 text-white border border-gold-400/40 p-4 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <h3 id="shareModalTitle" class="text-base font-extrabold text-gold-300">
+          Facebook & TikTok හි බෙදා ගන්න
+        </h3>
+        <button
+          type="button"
+          id="closeShareModalBtn"
+          class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-xs font-bold text-white cursor-pointer"
+        >
+          Close ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        පහත සකස් කර ඇති පණිවිඩය Copy කර Facebook Post එකක හෝ TikTok Caption එකක පහසුවෙන් Paste කරන්න.
+      </p>
+
+      <div>
+        <label for="socialCaptionTextarea" class="block text-[11px] font-bold text-gold-300 mb-1">
+          Facebook / TikTok Share Caption:
+        </label>
+        <textarea
+          id="socialCaptionTextarea"
+          rows="7"
+          class="w-full rounded-xl bg-navy-950 border border-white/20 p-2.5 text-xs text-slate-100 leading-relaxed focus:border-gold-400 focus:outline-none"
+        ></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+        <button
+          type="button"
+          id="modalCopyCaptionBtn"
+          class="gold-btn rounded-xl py-2.5 px-3 text-navy-950 cursor-pointer transition"
+        >
+          Copy Caption & Link
+        </button>
+        <button
+          type="button"
+          id="modalFacebookShareBtn"
+          class="rounded-xl py-2.5 px-3 bg-[#1877F2] hover:bg-[#1565c0] text-white cursor-pointer transition"
+        >
+          Share to Facebook
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="modalNativeShareBtn"
+        class="w-full rounded-xl py-2 px-3 bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-semibold text-gold-200 cursor-pointer transition"
+      >
+        Device Share Menu (WhatsApp / TikTok / Messenger)
+      </button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR IMAGES & POSTERS -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-md rounded-2xl bg-navy-950 border border-gold-400/40 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-2.5 bg-navy-900 border-b border-white/10">
+        <p id="lightboxTitle" class="text-xs sm:text-sm font-bold text-gold-300 truncate"></p>
+        <button
+          type="button"
+          id="closeLightboxBtn"
+          class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-xs font-bold text-white cursor-pointer shrink-0"
+        >
+          Close ✕
+        </button>
+      </div>
+      <div class="p-3 bg-black flex items-center justify-center max-h-[75vh]">
+        <img
+          id="lightboxImg"
+          src=""
+          alt="Preview"
+          class="max-h-[70vh] w-auto object-contain rounded-xl"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER (No alert() used) -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] hidden rounded-xl bg-navy-950 text-gold-300 border border-gold-400 px-4 py-2.5 text-xs font-bold shadow-2xl max-w-[90vw] text-center"
+    role="status"
+    aria-live="polite"
+  >
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    /**
+     * Timetable dataset sourced from 78929.jpg and 78931.jpg
+     * Covers all 6 institutes/sections and grades from 1 to 11.
+     */
+    const TIMETABLE_DATA = [
+      {
+        id: 'weragoda-secondary',
+        institute: 'ගුරුගෙදර - වේරගොඩ (ද්විතීයික අංශය)',
+        shortTab: 'වේරගොඩ (ද්විතීයික)',
+        badge: 'ද්විතීයික අංශය',
+        classes: [
+          { grade: '6 ශ්‍රේණිය', day: 'සඳුදා', time: 'ප.ව. 5.00', active: true },
+          { grade: '7 ශ්‍රේණිය', day: 'ඉරිදා', time: 'ප.ව. 6.30', active: true },
+          { grade: '8 ශ්‍රේණිය', day: 'බදාදා', time: 'ප.ව. 5.00', active: true },
+          { grade: '9 ශ්‍රේණිය', day: 'අඟහරුවාදා', time: 'ප.ව. 7.00', active: true },
+          { grade: '10 ශ්‍රේණිය', day: 'බදාදා', time: 'ප.ව. 7.00', active: true },
+          { grade: '11 ශ්‍රේණිය', day: 'බ්‍රහස්පතින්දා', time: 'ප.ව. 7.00', active: true },
+        ],
+      },
+      {
+        id: 'weragoda-primary',
+        institute: 'ගුරුගෙදර - වේරගොඩ (ප්‍රාථමික අංශය)',
+        shortTab: 'වේරගොඩ (ප්‍රාථමික)',
+        badge: 'ප්‍රාථමික අංශය',
+        classes: [
+          { grade: '1 ශ්‍රේණිය', day: 'බ්‍රහස්පතින්දා', time: 'ප.ව. 2.30', active: true },
+          { grade: '2 ශ්‍රේණිය', day: 'සඳුදා', time: 'ප.ව. 3.30', active: true },
+          { grade: '3 ශ්‍රේණිය', day: 'බ්‍රහස්පතින්දා', time: 'ප.ව. 4.00', active: true },
+          { grade: '4 ශ්‍රේණිය', day: 'බදාදා', time: 'ප.ව. 3.30', active: true },
+          { grade: '5 ශ්‍රේණිය', day: 'බ්‍රහස්පතින්දා', time: 'ප.ව. 5.30', active: true },
+        ],
+      },
+      {
+        id: 'veyangoda-cloud',
+        institute: 'The Cloud - වේයන්ගොඩ',
+        shortTab: 'The Cloud - වේයන්ගොඩ',
+        badge: 'වේයන්ගොඩ',
+        classes: [
+          { grade: '6 ශ්‍රේණිය', day: 'සෙනසුරාදා', time: 'පෙ.ව. 7.30', active: true },
+          { grade: '7 ශ්‍රේණිය', day: 'අඟහරුවාදා', time: 'ප.ව. 3.00', active: true },
+          { grade: '8 ශ්‍රේණිය', day: 'ඉරිදා', time: 'ප.ව. 3.00', active: true },
+          { grade: '9 ශ්‍රේණිය', day: 'අඟහරුවාදා', time: 'ප.ව. 4.30', active: true },
+          { grade: '10 ශ්‍රේණිය', day: 'ඉරිදා', time: 'ප.ව. 4.00', active: true },
+          { grade: '11 ශ්‍රේණිය', day: 'ඉරිදා', time: 'ප.ව. 1.30', active: true },
+        ],
+      },
+      {
+        id: 'minuwangoda-senethsa',
+        institute: 'සෙනෙත්සා - මිනුවන්ගොඩ',
+        shortTab: 'සෙනෙත්සා - මිනුවන්ගොඩ',
+        badge: 'මිනුවන්ගොඩ',
+        classes: [
+          { grade: '6 ශ්‍රේණිය', day: 'සෙනසුරාදා', time: 'පෙ.ව. 10.00', active: true },
+          { grade: '7 ශ්‍රේණිය', day: 'සෙනසුරාදා', time: 'පෙ.ව. 11.30', active: true },
+          { grade: '8 ශ්‍රේණිය', day: 'සෙනසුරාදා', time: 'ප.ව. 12.00', active: true },
+          { grade: '9 ශ්‍රේණිය', day: 'සෙනසුරාදා', time: 'ප.ව. 5.30', active: true },
+          { grade: '10 ශ්‍රේණිය', day: 'සෙනසුරාදා', time: 'ප.ව. 4.00', active: true },
+          { grade: '11 ශ්‍රේණිය', day: 'සෙනසුරාදා', time: 'ප.ව. 2.30', active: true },
+        ],
+      },
+      {
+        id: 'ranpokunagama-gurugedara',
+        institute: 'ගුරුගෙදර - රංපොකුණගම',
+        shortTab: 'රංපොකුණගම',
+        badge: 'රංපොකුණගම',
+        classes: [
+          { grade: '6 ශ්‍රේණිය', day: '–', time: 'පන්ති නොපැවැත්වේ (X)', active: false },
+          { grade: '7 ශ්‍රේණිය', day: '–', time: 'පන්ති නොපැවැත්වේ (X)', active: false },
+          { grade: '8 ශ්‍රේණිය', day: '–', time: 'පන්ති නොපැවැත්වේ (X)', active: false },
+          { grade: '9 ශ්‍රේණිය', day: 'ඉරිදා', time: 'පෙ.ව. 9.00', active: true },
+          { grade: '10 ශ්‍රේණිය', day: 'ඉරිදා', time: 'පෙ.ව. 11.00', active: true },
+          { grade: '11 ශ්‍රේණිය', day: 'ඉරිදා', time: 'පෙ.ව. 7.00', active: true },
+        ],
+      },
+      {
+        id: 'ruggahawila-science-center',
+        institute: 'සයන්ස් සෙන්ටර් - රුග්ගහවිල',
+        shortTab: 'රුග්ගහවිල',
+        badge: 'රුග්ගහවිල',
+        classes: [
+          { grade: '6 ශ්‍රේණිය', day: '–', time: 'පන්ති නොපැවැත්වේ (X)', active: false },
+          { grade: '7 ශ්‍රේණිය', day: '–', time: 'පන්ති නොපැවැත්වේ (X)', active: false },
+          { grade: '8 ශ්‍රේණිය', day: '–', time: 'පන්ති නොපැවැත්වේ (X)', active: false },
+          { grade: '9 ශ්‍රේණිය', day: '–', time: 'පන්ති නොපැවැත්වේ (X)', active: false },
+          { grade: '10 ශ්‍රේණිය', day: 'සිකුරාදා', time: 'ප.ව. 4.00', active: true },
+          { grade: '11 ශ්‍රේණිය', day: 'සිකුරාදා', time: 'ප.ව. 6.00', active: true },
+        ],
+      },
+    ];
+
+    let selectedLocationId = 'ALL';
+    let selectedGrade = 'ALL';
+    let toastTimeout = null;
+
+    /**
+     * Display a temporary toast message cleanly without using alert().
+     */
+    function showToast(message) {
+      try {
+        const banner = document.getElementById('toastBanner');
+        const msgEl = document.getElementById('toastMessage');
+        if (!banner || !msgEl) return;
+
+        msgEl.textContent = message;
+        banner.classList.remove('hidden');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 2800);
+      } catch (err) {
+        console.error('Toast error:', err);
+      }
+    }
+
+    /**
+     * Copy text to clipboard with fallback support for iFrame / restricted contexts.
+     */
+    async function copyTextToClipboard(text, successMsg = 'Copy කරන ලදී!') {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+          return true;
+        }
+      } catch (_) {
+        // Fall through to execCommand fallback
+      }
+
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.style.position = 'fixed';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.focus();
+        tempArea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tempArea);
+
+        if (ok) {
+          showToast(successMsg);
+          return true;
+        }
+      } catch (err) {
+        console.error('Clipboard copy failed:', err);
+      }
+
+      showToast('Copy කිරීමට නොහැකි විය. කරුණාකර අතින් Copy කරන්න.');
+      return false;
+    }
+
+    /**
+     * Build the default Facebook / TikTok shareable post text.
+     */
+    function getShareCaption() {
+      const pageUrl = window.location.href && window.location.href.startsWith('http')
+        ? window.location.href
+        : 'English with DV Digital Leaflet';
+
+      return [
+        '📘 English with DV — දයාන් වේරගොඩ (Dayan Veragoda)',
+        '✨ 2027 ඉංග්‍රීසි පන්ති සඳහා ලියාපදිංචිය දැන් ඇරඹිලා!',
+        '🗓️ පන්ති ආරම්භය: 2026 දෙසැම්බර් පළමු සතියේදී',
+        '🏆 වසර 25+ පළපුරුද්ද • Grammar & Spoken English • ප්‍රශ්න පත්‍ර සාකච්ඡා',
+        '📍 වේරගොඩ • වේයන්ගොඩ • මිනුවන්ගොඩ • රංපොකුණගම • රුග්ගහවිල',
+        '📞 WhatsApp: 0777473900 | Hotline: 0717462296',
+        `🔗 Digital Leaflet: ${pageUrl}`,
+        '#EnglishWithDV #DayanVeragoda #2027EnglishClass #SriLankaEducation'
+      ].join('\n');
+    }
+
+    /**
+     * Render location filter buttons dynamically.
+     */
+    function renderLocationFilterBar() {
+      const bar = document.getElementById('locationFilterBar');
+      if (!bar) return;
+
+      const tabs = [
+        { id: 'ALL', label: 'සියලුම ස්ථාන (6)' },
+        ...TIMETABLE_DATA.map((item) => ({ id: item.id, label: item.shortTab }))
+      ];
+
+      bar.innerHTML = tabs.map((tab) => {
+        const isActive = selectedLocationId === tab.id;
+        const activeClasses = isActive
+          ? 'bg-navy-900 text-gold-300 border-navy-900 font-extrabold shadow-xs'
+          : 'bg-white text-navy-900 border-slate-300 hover:border-navy-700 font-semibold';
+
+        return `
+          <button
+            type="button"
+            data-location-id="${tab.id}"
+            class="location-tab shrink-0 rounded-full border px-3 py-1.5 text-xs transition cursor-pointer ${activeClasses}"
+          >
+            ${tab.label}
+          </button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('.location-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedLocationId = btn.getAttribute('data-location-id') || 'ALL';
+          renderLocationFilterBar();
+          renderTimetable();
+        });
+      });
+    }
+
+    /**
+     * Render filtered timetable cards by institute and grade.
+     */
+    function renderTimetable() {
+      const container = document.getElementById('timetableContainer');
+      if (!container) return;
+
+      const filteredInstitutes = TIMETABLE_DATA
+        .filter((inst) => selectedLocationId === 'ALL' || inst.id === selectedLocationId)
+        .map((inst) => ({
+          ...inst,
+          filteredClasses: inst.classes.filter(
+            (cls) => selectedGrade === 'ALL' || cls.grade === selectedGrade
+          )
+        }))
+        .filter((inst) => inst.filteredClasses.length > 0);
+
+      if (filteredInstitutes.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 text-center text-xs sm:text-sm text-slate-600">
+            තෝරාගත් ශ්‍රේණිය සඳහා මෙම ස්ථානයේ පන්ති කාලසටහනක් හමු නොවීය.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredInstitutes.map((inst) => {
+        const rowsHtml = inst.filteredClasses.map((cls) => {
+          if (!cls.active) {
+            return `
+              <tr class="bg-slate-100/80 text-slate-400">
+                <td class="py-2 px-3 font-semibold text-xs">${cls.grade}</td>
+                <td class="py-2 px-2 text-xs text-center">${cls.day}</td>
+                <td class="py-2 px-3 text-xs text-right font-medium">${cls.time}</td>
+              </tr>
+            `;
+          }
+
+          return `
+            <tr class="hover:bg-gold-300/15 transition">
+              <td class="py-2 px-3 font-bold text-navy-950 text-xs">${cls.grade}</td>
+              <td class="py-2 px-2 text-xs text-center font-semibold text-navy-800">${cls.day}</td>
+              <td class="py-2 px-3 text-xs text-right font-extrabold text-navy-950">${cls.time}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <article class="rounded-2xl bg-white border border-slate-200/90 shadow-xs overflow-hidden">
+            <div class="bg-gradient-to-r from-navy-900 to-navy-800 px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-extrabold text-white leading-snug">
+                ${inst.institute}
+              </h3>
+              <span class="rounded-full bg-gold-400/20 border border-gold-400/40 text-gold-300 text-[10px] font-bold px-2 py-0.5 shrink-0">
+                ${inst.badge}
+              </span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-bold text-navy-900">
+                    <th class="py-2 px-3">ශ්‍රේණිය</th>
+                    <th class="py-2 px-2 text-center">දිනය</th>
+                    <th class="py-2 px-3 text-right">වේලාව</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Update the live WhatsApp registration message preview based on form inputs.
+     */
+    function updateRegistrationPreview() {
+      const nameInput = document.getElementById('studentName');
+      const gradeSelect = document.getElementById('studentGrade');
+      const instSelect = document.getElementById('studentInstitute');
+      const phoneInput = document.getElementById('studentPhone');
+      const previewEl = document.getElementById('regMessagePreview');
+
+      if (!nameInput || !gradeSelect || !instSelect || !phoneInput || !previewEl) return;
+
+      const name = nameInput.value.trim() || '[ශිෂ්‍යයාගේ නම]';
+      const grade = gradeSelect.value;
+      const institute = instSelect.value;
+      const phone = phoneInput.value.trim() || '[දුරකථන අංකය]';
+
+      const msg = [
+        'ආයුබෝවන් English with DV (දයාන් වේරගොඩ සර්),',
+        '2027 ඉංග්‍රීසි පන්ති සඳහා ලියාපදිංචි වීමට කැමැත්තෙමි:',
+        `• නම: ${name}`,
+        `• ශ්‍රේණිය: ${grade}`,
+        `• ආයතනය: ${institute}`,
+        `• දුරකථන අංකය: ${phone}`
+      ].join('\n');
+
+      previewEl.textContent = msg;
+      return msg;
+    }
+
+    /**
+     * Setup Teacher Hero Photo Switcher & Poster Lightbox.
+     */
+    function setupMediaInteractions() {
+      const heroImg = document.getElementById('heroTeacherImg');
+      const heroCaption = document.getElementById('heroPhotoCaption');
+      const thumbs = document.querySelectorAll('.photo-thumb');
+
+      thumbs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-photo');
+          const caption = btn.getAttribute('data-caption');
+          if (src && heroImg) {
+            heroImg.src = src;
+          }
+          if (caption && heroCaption) {
+            heroCaption.textContent = caption;
+          }
+          thumbs.forEach((t) => {
+            t.classList.remove('border-gold-400');
+            t.classList.add('border-white/30');
+          });
+          btn.classList.remove('border-white/30');
+          btn.classList.add('border-gold-400');
+        });
+      });
+
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+      document.querySelectorAll('.lightbox-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const src = trigger.getAttribute('data-lightbox');
+          const title = trigger.getAttribute('data-title') || 'English with DV';
+          if (src && lightboxImg && lightboxTitle && lightboxModal) {
+            lightboxImg.src = src;
+            lightboxTitle.textContent = title;
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+          }
+        });
+      });
+
+      const hideLightbox = () => {
+        if (!lightboxModal) return;
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      };
+
+      if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', hideLightbox);
+      if (lightboxModal) {
+        lightboxModal.addEventListener('click', (e) => {
+          if (e.target === lightboxModal) hideLightbox();
+        });
+      }
+    }
+
+    /**
+     * Setup Video Player error/fallback handling for video_2.mp4.
+     */
+    function setupVideoSection() {
+      const videoEl = document.getElementById('introVideoPlayer');
+      const fallbackCard = document.getElementById('videoFallbackCard');
+      const summaryBox = document.getElementById('videoSummaryBox');
+      const toggleTranscriptBtn = document.getElementById('toggleTranscriptBtn');
+      const retryVideoBtn = document.getElementById('retryVideoBtn');
+
+      if (videoEl && fallbackCard) {
+        const showFallback = () => {
+          fallbackCard.classList.remove('hidden');
+        };
+
+        const hideFallback = () => {
+          fallbackCard.classList.add('hidden');
+        };
+
+        videoEl.addEventListener('error', showFallback);
+        videoEl.addEventListener('loadeddata', hideFallback);
+
+        const sourceEl = videoEl.querySelector('source');
+        if (sourceEl) {
+          sourceEl.addEventListener('error', showFallback);
+        }
+
+        // Check if video failed to load after a short grace period
+        setTimeout(() => {
+          if (videoEl.readyState === 0 && videoEl.networkState === 3) {
+            showFallback();
+          }
+        }, 1200);
+
+        if (retryVideoBtn) {
+          retryVideoBtn.addEventListener('click', () => {
+            videoEl.load();
+            showToast('වීඩියෝව නැවත පූරණය වෙමින් පවතී...');
+          });
+        }
+      }
+
+      if (toggleTranscriptBtn && summaryBox) {
+        toggleTranscriptBtn.addEventListener('click', () => {
+          summaryBox.classList.remove('hidden');
+          summaryBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    }
+
+    /**
+     * Setup Facebook, TikTok, WhatsApp & Copy Link sharing interactions.
+     */
+    function setupSharingInteractions() {
+      const shareModal = document.getElementById('shareModal');
+      const openShareBtn = document.getElementById('openShareModalBtn');
+      const closeShareBtn = document.getElementById('closeShareModalBtn');
+      const captionTextarea = document.getElementById('socialCaptionTextarea');
+      const modalCopyCaptionBtn = document.getElementById('modalCopyCaptionBtn');
+      const modalFacebookShareBtn = document.getElementById('modalFacebookShareBtn');
+      const modalNativeShareBtn = document.getElementById('modalNativeShareBtn');
+
+      const quickFbBtn = document.getElementById('quickShareFacebookBtn');
+      const quickTtBtn = document.getElementById('quickShareTikTokBtn');
+      const quickWaBtn = document.getElementById('quickShareWhatsAppBtn');
+      const quickCopyBtn = document.getElementById('quickCopyLinkBtn');
+
+      if (captionTextarea) {
+        captionTextarea.value = getShareCaption();
+      }
+
+      const openShareModal = () => {
+        if (captionTextarea) captionTextarea.value = getShareCaption();
+        if (shareModal) {
+          shareModal.classList.remove('hidden');
+          shareModal.classList.add('flex');
+        }
+      };
+
+      const closeShareModal = () => {
+        if (shareModal) {
+          shareModal.classList.add('hidden');
+          shareModal.classList.remove('flex');
+        }
+      };
+
+      const shareToFacebook = () => {
+        const targetUrl = window.location.href && window.location.href.startsWith('http')
+          ? window.location.href
+          : 'https://www.facebook.com/';
+        const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(targetUrl)}&quote=${encodeURIComponent(getShareCaption())}`;
+        window.open(fbUrl, '_blank', 'noopener,noreferrer');
+      };
+
+      if (openShareBtn) openShareBtn.addEventListener('click', openShareModal);
+      if (closeShareBtn) closeShareBtn.addEventListener('click', closeShareModal);
+      if (shareModal) {
+        shareModal.addEventListener('click', (e) => {
+          if (e.target === shareModal) closeShareModal();
+        });
+      }
+
+      if (quickFbBtn) quickFbBtn.addEventListener('click', shareToFacebook);
+
+      if (quickTtBtn) {
+        quickTtBtn.addEventListener('click', async () => {
+          await copyTextToClipboard(getShareCaption(), 'TikTok Caption Copy කරන ලදී! TikTok හි Paste කරන්න.');
+        });
+      }
+
+      if (quickWaBtn) {
+        quickWaBtn.addEventListener('click', () => {
+          const waShareUrl = `https://wa.me/?text=${encodeURIComponent(getShareCaption())}`;
+          window.open(waShareUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      if (quickCopyBtn) {
+        quickCopyBtn.addEventListener('click', async () => {
+          const linkText = window.location.href || getShareCaption();
+          await copyTextToClipboard(linkText, 'ලින්ක් එක Copy කරන ලදී!');
+        });
+      }
+
+      if (modalCopyCaptionBtn && captionTextarea) {
+        modalCopyCaptionBtn.addEventListener('click', async () => {
+          await copyTextToClipboard(captionTextarea.value, 'Facebook & TikTok Caption Copy කරන ලදී!');
+        });
+      }
+
+      if (modalFacebookShareBtn) {
+        modalFacebookShareBtn.addEventListener('click', shareToFacebook);
+      }
+
+      if (modalNativeShareBtn) {
+        modalNativeShareBtn.addEventListener('click', async () => {
+          const textToShare = captionTextarea ? captionTextarea.value : getShareCaption();
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: 'English with DV — දයාන් වේරගොඩ',
+                text: textToShare,
+                url: window.location.href && window.location.href.startsWith('http') ? window.location.href : undefined
+              });
+            } catch (_) {
+              // User cancelled native share sheet
+            }
+          } else {
+            await copyTextToClipboard(textToShare, 'Share පණිවිඩය Copy කරන ලදී!');
+          }
+        });
+      }
+    }
+
+    /**
+     * Initialize application on DOM ready.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderLocationFilterBar();
+        renderTimetable();
+        setupMediaInteractions();
+        setupVideoSection();
+        setupSharingInteractions();
+        updateRegistrationPreview();
+
+        // Grade filter dropdown change
+        const gradeFilterSelect = document.getElementById('gradeFilterSelect');
+        if (gradeFilterSelect) {
+          gradeFilterSelect.addEventListener('change', (e) => {
+            selectedGrade = e.target.value;
+            renderTimetable();
+          });
+        }
+
+        // Copy phone buttons
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const num = btn.getAttribute('data-copy');
+            if (num) {
+              await copyTextToClipboard(num, `දුරකථන අංකය (${num}) Copy කරන ලදී!`);
+            }
+          });
+        });
+
+        // Quick registration form inputs & submit
+        ['studentName', 'studentGrade', 'studentInstitute', 'studentPhone'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', updateRegistrationPreview);
+            el.addEventListener('change', updateRegistrationPreview);
+          }
+        });
+
+        const copyRegMsgBtn = document.getElementById('copyRegMessageBtn');
+        if (copyRegMsgBtn) {
+          copyRegMsgBtn.addEventListener('click', async () => {
+            const msg = updateRegistrationPreview();
+            await copyTextToClipboard(msg, 'WhatsApp ලියාපදිංචි පණිවිඩය Copy කරන ලදී!');
+          });
+        }
+
+        const regForm = document.getElementById('quickRegForm');
+        if (regForm) {
+          regForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const message = updateRegistrationPreview();
+            const whatsappUrl = `https://wa.me/94777473900?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            showToast('WhatsApp ලියාපදිංචි පණිවිඩය සකස් කරන ලදී!');
+          });
+        }
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
